@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  # WEBSERVER (Nginx)
+  webserver:
+    image: nginx:alpine
+    ports: 
+      - "8080:80" # Akses dari browser via http://localhost:8000
+    volumes: 
+      - ./:/var/www/html # Sinkronisasi folder proyek
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - app
+
+  # APP (PHP & Laravel)
+  app:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    volumes:
+      - ./:/var/www/html
+    depends_on:
+      - db
+
+  # DATABASE (MySQL)
+  db:
+    image: mysql:8.0
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_DATABASE: benan_resort
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_PASSWORD: root
+      MYSQL_USER: admin
+    volumes:
+      - db_data:/var/lib/mysql # Menyimpan data permanen agar tidak hilang saat container mati
+
+volumes:
+  db_data:  
