@@ -3,14 +3,20 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\Room; // Import Model Room
+use App\Models\Room;
 
 class RoomController extends Controller
 {
-    // Fitur Route Model Binding: Laravel otomatis mencari kamar berdasarkan URL
+    // Fungsi BARU: Menampilkan semua kamar di halaman menu "Rooms"
+    public function index()
+    {
+        $rooms = Room::all();
+        return view('rooms.index', compact('rooms'));
+    }
+
+    // Fungsi LAMA: Menampilkan detail 1 kamar
     public function show(Room $room) 
     {
-        // Tampilkan halaman detail, bawa data $room yang diklik
         return view('rooms.show', compact('room'));
     }
 }

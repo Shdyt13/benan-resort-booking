@@ -9,6 +9,8 @@ use App\Http\Controllers\AdminController;
 
 // Saat buka web ('/'), panggil fungsi 'index' di dalam HomeController
 Route::get('/', [HomeController::class, 'index']);
+// Rute untuk Halaman About
+Route::view('/about', 'about')->name('about');
 
 // Route dinamis dengan parameter {room}
 Route::get('/rooms/{room}', [RoomController::class, 'show'])->name('rooms.show');
@@ -49,4 +51,10 @@ Route::middleware('auth')->group(function () {
     // Logout
     Route::post('/admin/logout', [AuthController::class, 'logout'])->name('admin.logout');
 });
+
+// Rute untuk Menu Rooms (Menampilkan semua kamar)
+Route::get('/rooms', [RoomController::class, 'index'])->name('rooms.index');
+
+// Rute statis untuk Halaman Facilities
+Route::view('/facilities', 'facilities')->name('facilities');
 

@@ -11,8 +11,8 @@
         <!-- KOLOM KIRI: Detail Kamar -->
         <div class="md:col-span-2">
             <!-- Foto Kamar (Placeholder) -->
-            <div class="bg-gray-300 h-96 w-full rounded-lg mb-6 flex items-center justify-center text-gray-500 text-xl">
-                [Foto Utama {{ $room->name }}]
+            <div class="h-96 w-full rounded-lg mb-6 overflow-hidden shadow-md">
+                <img src="{{ $room->image_url }}" alt="{{ $room->name }}" class="w-full h-full object-cover">
             </div>
 
             <h1 class="text-3xl font-bold text-gray-800 mb-4">{{ $room->name }}</h1>

@@ -36,8 +36,9 @@
                 </div>
                 <div class="hidden md:flex space-x-8">
                     <a href="/" class="text-gray-600 hover:text-resort font-medium">Home</a>
-                    <a href="#" class="text-gray-600 hover:text-resort font-medium">Rooms</a>
-                    <a href="#" class="text-gray-600 hover:text-resort font-medium">Facilities</a>
+                    <a href="{{ route('about') }}" class="text-gray-600 hover:text-resort font-medium">About</a>
+                    <a href="{{ route('rooms.index') }}" class="text-gray-600 hover:text-resort font-medium">Rooms</a>
+                    <a href="{{ route('facilities') }}" class="text-gray-600 hover:text-resort font-medium">Facilities</a>
                 </div>
             </div>
         </div>

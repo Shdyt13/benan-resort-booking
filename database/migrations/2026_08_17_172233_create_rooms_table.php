@@ -12,12 +12,13 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('rooms', function (Blueprint $table) {
-            $table->id(); // Membuat kolom 'id' sebagai Primary Key
-            $table->string('name'); // Kolom teks pendek
-            $table->text('description')->nullable(); // Kolom teks panjang, boleh kosong (nullable)
-            $table->integer('price'); // Harga per malam
-            $table->integer('capacity'); // Kapasitas maksimal orang
-            $table->timestamps(); // Otomatis membuat kolom 'created_at' dan 'updated_at'
+            $table->id();
+            $table->string('name');
+            $table->string('image_url')->nullable(); // Kolom untuk menyimpan link gambar
+            $table->text('description')->nullable();
+            $table->integer('price');
+            $table->integer('capacity');
+            $table->timestamps();
         });
     }
 

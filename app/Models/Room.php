@@ -13,6 +13,7 @@ class Room extends Model
     // 1. SECURITY: Mendaftarkan kolom apa saja yang boleh diisi (Mass Assignment)
     protected $fillable = [
         'name',
+        'image_url', // <-- TAMBAHKAN BARIS INI
         'description',
         'price',
         'capacity',
@@ -23,4 +24,5 @@ class Room extends Model
     {
         return $this->hasMany(Booking::class);
     }
+    
 }
