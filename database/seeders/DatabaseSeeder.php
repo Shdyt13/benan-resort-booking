@@ -37,7 +37,7 @@ class DatabaseSeeder extends Seeder
 
         Room::create([
             'name' => 'Family Beachfront Cottage',
-            'image_url' => 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+            'image_url' => 'https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
             'price' => 2500000,
             'capacity' => 4,
             'description' => 'Cottage luas tepat di pinggir pantai berbatu karang khas Benan. Sangat ideal untuk liburan keluarga. Fasilitas: 2 Bedroom, AC, Wi-Fi, Living Room, Mini Kitchen.'
@@ -45,7 +45,7 @@ class DatabaseSeeder extends Seeder
         
         Room::create([
             'name' => 'Standard Glamping Tent',
-            'image_url' => 'https://images.unsplash.com/photo-1533898801538-4b71ff4b6dc5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+            'image_url' => 'https://assets.lummi.ai/assets/QmXaxwuuPcBf4vLtqF1fWuBKAbWGuxZaFFmZJaFgw1g4PG?auto=format&w=640',
             'price' => 500000,
             'capacity' => 2,
             'description' => 'Pengalaman berkemah mewah menyatu dengan alam tanpa menghilangkan kenyamanan. Fasilitas: Twin Bed, Fan, Colokan Listrik, Shared Bathroom.'

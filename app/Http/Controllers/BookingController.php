@@ -43,7 +43,7 @@ class BookingController extends Controller
         $durasiMalam = $date1->diffInDays($date2); // Menghitung selisih hari
         $totalPrice = $durasiMalam * $room->price;
 
-        // 4. SIMPAN KE DATABASE (Tampung ke variabel $booking)
+        // 4. SIMPAN KE DATABASE
         $booking = $room->bookings()->create([
             'customer_name' => $request->customer_name,
             'customer_email' => $request->customer_email,
@@ -54,13 +54,38 @@ class BookingController extends Controller
             'status' => 'Pending',
         ]);
 
-        // 5. REDIRECT KE HALAMAN KONFIRMASI
-        return redirect()->route('bookings.confirmation', $booking->id);
-    } // <-- Akhir dari fungsi store()
+        // 5. REDIRECT KE HALAMAN PEMBAYARAN (UBAH DI SINI)
+        return redirect()->route('bookings.payment', $booking->id);
+    }
 
     // 6. TAMBAHKAN FUNGSI BARU INI DI BAWAH FUNGSI STORE()
     public function confirmation(Booking $booking)
     {
         return view('bookings.confirmation', compact('booking'));
+    }
+
+    // Menampilkan Halaman Pembayaran
+    public function payment(Booking $booking)
+    {
+        // Jika sudah lunas, langsung lempar ke E-Ticket
+        if ($booking->status !== 'Pending') {
+            return redirect()->route('bookings.e_ticket', $booking->id);
+        }
+        return view('bookings.payment', compact('booking'));
+    }
+
+    // Memproses Simulasi Pembayaran
+    public function processPayment(Request $request, Booking $booking)
+    {
+        // Ubah status menjadi Confirmed (Lunas)
+        $booking->update(['status' => 'Confirmed']);
+        
+        return redirect()->route('bookings.e_ticket', $booking->id)->with('success', 'Pembayaran berhasil dikonfirmasi!');
+    }
+
+    // Menampilkan Halaman Kartu E-Ticket
+    public function eTicket(Booking $booking)
+    {
+        return view('bookings.e_ticket', compact('booking'));
     }
 }

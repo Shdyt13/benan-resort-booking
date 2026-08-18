@@ -58,3 +58,11 @@ Route::get('/rooms', [RoomController::class, 'index'])->name('rooms.index');
 // Rute statis untuk Halaman Facilities
 Route::view('/facilities', 'facilities')->name('facilities');
 
+Route::view('/contact', 'contact')->name('contact');
+
+// Halaman Simulasi Pembayaran
+Route::get('/bookings/{booking}/payment', [App\Http\Controllers\BookingController::class, 'payment'])->name('bookings.payment');
+// Proses Pembayaran (Ubah status ke Confirmed)
+Route::post('/bookings/{booking}/payment', [App\Http\Controllers\BookingController::class, 'processPayment'])->name('bookings.process_payment');
+// Halaman E-Ticket (Booking Card)
+Route::get('/bookings/{booking}/e-ticket', [App\Http\Controllers\BookingController::class, 'eTicket'])->name('bookings.e_ticket');
