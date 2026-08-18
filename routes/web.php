@@ -1,7 +1,52 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\HomeController; // PENTING: Import Controller-nya
+use App\Http\Controllers\RoomController;
+use App\Http\Controllers\BookingController;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\AdminController;
 
-Route::get('/', function () {
-    return view('welcome');
+// Saat buka web ('/'), panggil fungsi 'index' di dalam HomeController
+Route::get('/', [HomeController::class, 'index']);
+
+// Route dinamis dengan parameter {room}
+Route::get('/rooms/{room}', [RoomController::class, 'show'])->name('rooms.show');
+
+// Route POST untuk memproses form
+Route::post('/rooms/{room}/book', [BookingController::class, 'store'])->name('bookings.store');
+
+// Route POST (yang sudah ada dari Phase 7)
+Route::post('/rooms/{room}/book', [BookingController::class, 'store'])->name('bookings.store');
+
+// Route GET BARU untuk halaman konfirmasi
+Route::get('/bookings/{booking}/confirmation', [BookingController::class, 'confirmation'])->name('bookings.confirmation');
+
+// Halaman Login (Tamu boleh akses) -> name('login') wajib agar Middleware tahu harus melempar ke mana jika user belum login
+Route::get('/admin/login', [AuthController::class, 'showLogin'])->name('login');
+Route::post('/admin/login', [AuthController::class, 'login'])->name('admin.login.post');
+
+// Halaman Tersembunyi (Hanya boleh diakses kalau SUDAH LOGIN)
+// Kita menggunakan ->middleware('auth') sebagai Satpamnya
+Route::middleware('auth')->group(function () {
+    
+    // Halaman Dashboard Admin (Untuk saat ini kita tampilkan teks biasa dulu sebagai tes)
+    Route::get('/admin/dashboard', function () {
+        return "Berhasil Login! Selamat datang di Dashboard Admin, " . auth()->user()->name . ". <br><br> <form action='/admin/logout' method='POST'>".csrf_field()."<button type='submit'>Logout</button></form>";
+    })->name('admin.dashboard');
+
+    Route::post('/admin/logout', [AuthController::class, 'logout'])->name('admin.logout');
 });
+
+Route::middleware('auth')->group(function () {
+    
+    // Halaman Dashboard
+    Route::get('/admin/dashboard', [AdminController::class, 'index'])->name('admin.dashboard');
+    
+    // Rute untuk mengubah status booking (Gunakan PATCH untuk update data)
+    Route::patch('/admin/bookings/{booking}/status', [AdminController::class, 'updateStatus'])->name('admin.bookings.update_status');
+    
+    // Logout
+    Route::post('/admin/logout', [AuthController::class, 'logout'])->name('admin.logout');
+});
+
